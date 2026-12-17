@@ -14,7 +14,6 @@ COPY public ./public
 
 RUN mkdir -p /data && chown -R node:node /data
 USER node
-VOLUME ["/data"]
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s \

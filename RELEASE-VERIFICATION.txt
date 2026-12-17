@@ -1,0 +1,19 @@
+Dukkan ERP 1.0.8 — verification record
+
+Verified in this environment:
+- npm test: 30/30 passed (27 original tests + 3 proxy-IP security tests)
+- npm run test:api: 13/13 passed (domain, readiness and module-wiring tests only)
+- npm run typecheck: passed
+- npm run build: passed
+- node --check across src/, public/, scripts/ and test/: passed
+- Local HTTP smoke test: /health, /, /manifest.json and initial setup/session flow returned expected HTTP 200 responses.
+
+Not verified / release blockers:
+- apps/mobile/lib/data/local_db.dart is missing although imported by the Flutter app; Flutter cannot build from this archive.
+- apps/mobile/android/ platform project is absent; Android project generation and signing are still required.
+- apps/api/package-lock.json is absent; reproducible API dependency installation is not locked.
+- No Flutter/Dart, Docker or PostgreSQL runtime was available; no Flutter APK/Web build, NestJS build, PostgreSQL migrations or real two-device test was run.
+- ETA is not integrated for signing/submission; WhatsApp and ETA credentials are not configured.
+- No physical printer, scanner, scale, device acceptance, or production backup/restore test was performed.
+
+The Node JSON/PWA application is a tested local pilot, not a certified complete ERP/SaaS release.
